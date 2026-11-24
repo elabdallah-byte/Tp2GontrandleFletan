@@ -27,7 +27,7 @@ tasks.withType<JavaCompile> {
 
 application {
     mainModule.set("ca.qc.bdeb.exohashmap.tp2gontrandlefletan")
-    mainClass.set("ca.qc.bdeb.exohashmap.tp2gontrandlefletan.HelloApplication")
+    mainClass.set("ca.qc.bdeb.exohashmap.tp2gontrandlefletan.MainJavaFx")
 }
 
 javafx {
