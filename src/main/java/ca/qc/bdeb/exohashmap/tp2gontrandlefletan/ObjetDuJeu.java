@@ -17,13 +17,27 @@ public abstract class ObjetDuJeu {
         this.taille = taille;
         this.img = img;
     }
+
     protected void updatePhysique(double deltaTemps) {
         velocite = velocite.add(acceleration.multiply(deltaTemps));
         position = position.add(velocite.multiply(deltaTemps));
     }
-    public void updateDefaut(double deltaTemps){
+
+    public void update(double deltaTemps) {
         updatePhysique(deltaTemps);
     }
+
+    public void draw(GraphicsContext context, Camera camera) {
+        context.drawImage(img, camera.calculerEcranX(position.getX()), position.getY(),
+                taille.getX(), taille.getY());
+    }
+
+    public void drawDebug(GraphicsContext context, Camera camera) {
+        context.setStroke(Color.YELLOW);
+        context.strokeRect(camera.calculerEcranX(position.getX()), position.getY(),
+                taille.getX(), taille.getY());
+    }
+
     public double getHaut()   { return position.getY(); }
     public double getBas()    { return position.getY() + taille.getY(); }
     public double getGauche() { return position.getX(); }
@@ -32,12 +46,10 @@ public abstract class ObjetDuJeu {
     public Point2D getPosition() { return position; }
     public Point2D getTaille() { return taille; }
 
-
     public boolean estUneCollision(ObjetDuJeu autre) {
         return !(getDroite() < autre.getGauche()
                 || autre.getDroite() < getGauche()
                 || getBas() < autre.getHaut()
                 || autre.getBas() < getHaut());
     }
-
 }
