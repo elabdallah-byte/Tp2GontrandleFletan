@@ -10,7 +10,11 @@ public class Projectile extends ObjetDuJeu {
     public static final int SARDINES  = 2;
 
     public Projectile(Point2D centre, double largeur, double hauteur, Image image) {
-        super(centre.getX() - largeur / 2, centre.getY() - hauteur / 2, largeur, hauteur, image);
+        super(
+                new Point2D(centre.getX() - largeur / 2.0, centre.getY() - hauteur / 2.0),
+                new Point2D(largeur, hauteur),
+                image
+        );
     }
 
 }
