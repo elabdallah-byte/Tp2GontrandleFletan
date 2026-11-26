@@ -12,7 +12,7 @@ public class Input {
         return touches.contains(code);
 
     }
-    public static boolean isKeyJustPressed(KeyCode code ){
+    public static boolean isKeyJustPressed (KeyCode code ){
         return nouvellesTouches.remove(code);
     }
     public static void setKeyPressed(KeyCode code, boolean appuie ){
@@ -21,7 +21,7 @@ public class Input {
                 nouvellesTouches.add(code);
 
             }
-        }else {
+        } else {
                 touches.remove(code);
         }
     }
