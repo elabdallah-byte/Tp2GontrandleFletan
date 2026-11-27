@@ -2,10 +2,9 @@ package ca.qc.bdeb.exohashmap.tp2gontrandlefletan;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 
-import java.util.ArrayList;
 
-public class Projectile extends ObjetDuJeu {
-    public static final int Etoile = 0;
+public abstract class Projectile extends ObjetDuJeu {
+    public static final int ETOILE = 0;
     public static final int HIPPOCAMPES  = 1;
     public static final int SARDINES  = 2;
 
