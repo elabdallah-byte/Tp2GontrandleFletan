@@ -94,7 +94,7 @@ public class Gontrand extends ObjetDuJeu {
     }
 
     public void replacerAuDebut() {
-        position = new Point2D(0, MainJavaFx.HEIGHT / 2);
+        position = new Point2D(0, (MainJavaFx.HEIGHT - taille.getY()) / 2);
         velocite = Point2D.ZERO;
         acceleration = Point2D.ZERO;
     }

@@ -32,7 +32,7 @@ public class Partie {
     private double tempsFinPartie = 0;
 
     public Partie() {
-        gontrand = new Gontrand(new Point2D(0, MainJavaFx.HEIGHT / 2));
+        gontrand = new Gontrand(new Point2D(0, (MainJavaFx.HEIGHT - 90) / 2));
         demarrerNiveau(1);
     }
 

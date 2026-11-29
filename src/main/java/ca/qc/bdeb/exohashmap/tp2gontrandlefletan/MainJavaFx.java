@@ -3,19 +3,18 @@ package ca.qc.bdeb.exohashmap.tp2gontrandlefletan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -69,22 +68,19 @@ public class MainJavaFx extends Application {
 
         HBox boutons = new HBox(10, boutonJouer, boutonInfos);
         boutons.setAlignment(Pos.CENTER);
+        boutons.setTranslateY(120);
 
-        // Le logo est au fond, les boutons sont par-dessus, en bas au centre
         StackPane root = new StackPane(logo, boutons);
-        StackPane.setAlignment(boutons, Pos.BOTTOM_CENTER);
-        StackPane.setMargin(boutons, new Insets(0, 0, 15, 0));
         root.setStyle("-fx-background-color: #2A7FFF;");
 
         Scene scene = new Scene(root, WIDTH, HEIGHT);
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ESCAPE) {
-                Platform.exit(); // seul l'accueil ferme le programme
+                Platform.exit();
             }
         });
         return scene;
     }
-
     private Scene creerSceneInfos() {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font(36));
@@ -95,9 +91,8 @@ public class MainJavaFx extends Application {
         poisson.setFitHeight(110);
         poisson.setPreserveRatio(true);
 
-        // TODO : remplace par vos vrais noms
-        Label membre1 = new Label("Par Prénom1 Nom1");
-        Label membre2 = new Label("et Prénom2 Nom2");
+        Label membre1 = new Label("Par Lahiouel Yaacoub");
+        Label membre2 = new Label("El Gherbi, Abdallah");
         membre1.setFont(Font.font(22));
         membre2.setFont(Font.font(22));
 
