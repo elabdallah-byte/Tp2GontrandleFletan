@@ -3,6 +3,7 @@ package ca.qc.bdeb.exohashmap.tp2gontrandlefletan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -14,10 +15,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-
 
 public class MainJavaFx extends Application {
     public static final double WIDTH = 900;
@@ -40,6 +41,7 @@ public class MainJavaFx extends Application {
         this.stage.show();
     }
 
+
     private void afficherAccueil() {
         Input.reinitialiser();
         stage.setScene(creerSceneAccueil());
@@ -57,6 +59,8 @@ public class MainJavaFx extends Application {
 
     private Scene creerSceneAccueil() {
         ImageView logo = new ImageView(new Image("logo.png"));
+        logo.setFitHeight(HEIGHT);
+        logo.setPreserveRatio(true);
 
         Button boutonJouer = new Button("Jouer!");
         Button boutonInfos = new Button("Infos");
@@ -66,14 +70,16 @@ public class MainJavaFx extends Application {
         HBox boutons = new HBox(10, boutonJouer, boutonInfos);
         boutons.setAlignment(Pos.CENTER);
 
-        VBox root = new VBox(10, logo, boutons);
-        root.setAlignment(Pos.CENTER);
+        // Le logo est au fond, les boutons sont par-dessus, en bas au centre
+        StackPane root = new StackPane(logo, boutons);
+        StackPane.setAlignment(boutons, Pos.BOTTOM_CENTER);
+        StackPane.setMargin(boutons, new Insets(0, 0, 15, 0));
         root.setStyle("-fx-background-color: #2A7FFF;");
 
         Scene scene = new Scene(root, WIDTH, HEIGHT);
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ESCAPE) {
-                Platform.exit();
+                Platform.exit(); // seul l'accueil ferme le programme
             }
         });
         return scene;
@@ -81,17 +87,19 @@ public class MainJavaFx extends Application {
 
     private Scene creerSceneInfos() {
         Label titre = new Label("Gontrand le Flétan");
-        titre.setFont(Font.font(48));
+        titre.setFont(Font.font(36));
 
 
         int numero = 1 + (int) (Math.random() * 5);
         ImageView poisson = new ImageView(new Image("poisson" + numero + ".png"));
+        poisson.setFitHeight(110);
+        poisson.setPreserveRatio(true);
 
-
+        // TODO : remplace par vos vrais noms
         Label membre1 = new Label("Par Prénom1 Nom1");
         Label membre2 = new Label("et Prénom2 Nom2");
-        membre1.setFont(Font.font(24));
-        membre2.setFont(Font.font(24));
+        membre1.setFont(Font.font(22));
+        membre2.setFont(Font.font(22));
 
         Label texte = new Label("Travail remis à Nicolas Hurtubise et Raouf Babari. "
                 + "Graphismes adaptés de https://game-icons.net/ et de https://openclipart.org/. "
@@ -125,7 +133,7 @@ public class MainJavaFx extends Application {
         GraphicsContext context = canvas.getGraphicsContext2D();
 
 
-        Partie partie = new Partie(WIDTH, HEIGHT);
+        Partie partie = new Partie();
 
         AnimationTimer timer = new AnimationTimer() {
             private long dernierTemps = System.nanoTime();
@@ -137,6 +145,12 @@ public class MainJavaFx extends Application {
 
                 partie.update(deltaTemps);
                 partie.draw(context);
+
+
+                if (partie.estTerminee()) {
+                    stop();
+                    afficherAccueil();
+                }
             }
         };
         timer.start();
