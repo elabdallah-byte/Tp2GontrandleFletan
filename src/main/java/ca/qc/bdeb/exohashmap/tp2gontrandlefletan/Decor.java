@@ -5,6 +5,10 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
+/**
+ * L'arrière-plan d'un niveau : une couleur de fond bleue au hasard
+ * et des algues et coraux qui défilent avec la caméra.
+ */
 
 public class Decor {
     private static final double LARGEUR_IMAGE = 80;
@@ -22,12 +26,12 @@ public class Decor {
     private Color couleurFond;
     private ArrayList<Image> imagesDecor = new ArrayList<>();
     private ArrayList<Double> positionsX = new ArrayList<>();
-
+    // Le fond et les positions sont choisis une seule fois, à la création du niveau
     public Decor(Niveau niveau) {
 
         couleurFond = Color.hsb(190 + Math.random() * 80, 0.84, 1.0);
 
-
+        // On place les images de gauche à droite sur toute la largeur du niveau
         double x = 0;
         while (x < niveau.getLargeur()) {
             int numero = (int) (Math.random() * IMAGES.length);
@@ -47,9 +51,11 @@ public class Decor {
         double y = MainJavaFx.HEIGHT - HAUTEUR_IMAGE + 10;
 
         for (int i = 0; i < imagesDecor.size(); i++) {
+            // Position à l'écran = position dans le monde - position de la caméra
             double xEcran = camera.calculerEcranX(positionsX.get(i));
 
 
+            // On dessine seulement les images qui sont visibles à l'écran!!!
             if (xEcran + LARGEUR_IMAGE > 0 && xEcran < MainJavaFx.WIDTH) {
                 context.drawImage(imagesDecor.get(i), xEcran, y, LARGEUR_IMAGE, HAUTEUR_IMAGE);
             }

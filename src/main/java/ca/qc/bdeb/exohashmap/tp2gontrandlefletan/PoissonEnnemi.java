@@ -4,6 +4,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 
 public class PoissonEnnemi extends ObjetDuJeu {
+    // Charge électrique (en coulombs)
     public static final double CHARGE = -900;
 
     private static final Image[] IMAGES = {

@@ -19,7 +19,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+
 public class MainJavaFx extends Application {
+
     public static final double WIDTH = 900;
     public static final double HEIGHT = 520;
 
@@ -29,6 +31,7 @@ public class MainJavaFx extends Application {
         launch(args);
     }
 
+    // Configure la fenêtre, puis affiche l'écran d'accueil
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
@@ -40,7 +43,9 @@ public class MainJavaFx extends Application {
         this.stage.show();
     }
 
-
+    // Les trois méthodes suivantes changent de scène.
+    // À chaque changement, on vide le clavier pour qu'une touche restée
+    // enfoncée dans une autre scène ne soit pas prise en compte.
     private void afficherAccueil() {
         Input.reinitialiser();
         stage.setScene(creerSceneAccueil());
@@ -56,6 +61,8 @@ public class MainJavaFx extends Application {
         stage.setScene(creerSceneJeu());
     }
 
+    // Écran d'accueil : le logo avec les boutons Jouer! et Infos par-dessus.
+    // Escape ferme le programme.
     private Scene creerSceneAccueil() {
         ImageView logo = new ImageView(new Image("logo.png"));
         logo.setFitHeight(HEIGHT);
@@ -68,7 +75,9 @@ public class MainJavaFx extends Application {
 
         HBox boutons = new HBox(10, boutonJouer, boutonInfos);
         boutons.setAlignment(Pos.CENTER);
+        // Descend les boutons pour qu'ils soient en bas du logo
         boutons.setTranslateY(120);
+
 
         StackPane root = new StackPane(logo, boutons);
         root.setStyle("-fx-background-color: #2A7FFF;");
@@ -81,20 +90,25 @@ public class MainJavaFx extends Application {
         });
         return scene;
     }
+
+    // Écran Infos : titre, poisson au hasard, noms de l'équipe, texte et bouton Retour.
+    // Escape retourne à l'accueil.
     private Scene creerSceneInfos() {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font(36));
 
-
+        // Un des 5 poissons ennemis, différent à chaque affichage
         int numero = 1 + (int) (Math.random() * 5);
         ImageView poisson = new ImageView(new Image("poisson" + numero + ".png"));
         poisson.setFitHeight(110);
         poisson.setPreserveRatio(true);
 
+        // Noms des membres de l'équipe
         Label membre1 = new Label("Par Lahiouel Yaacoub");
         Label membre2 = new Label("El Gherbi, Abdallah");
         membre1.setFont(Font.font(22));
         membre2.setFont(Font.font(22));
+
 
         Label texte = new Label("Travail remis à Nicolas Hurtubise et Raouf Babari. "
                 + "Graphismes adaptés de https://game-icons.net/ et de https://openclipart.org/. "
@@ -105,6 +119,7 @@ public class MainJavaFx extends Application {
 
         Button boutonRetour = new Button("Retour");
         boutonRetour.setOnAction(e -> afficherAccueil());
+
 
         VBox root = new VBox(10, titre, poisson, membre1, membre2, texte, boutonRetour);
         root.setAlignment(Pos.CENTER);
@@ -119,6 +134,9 @@ public class MainJavaFx extends Application {
         return scene;
     }
 
+    // Scène de jeu : un seul canvas qui occupe toute la fenêtre.
+    // Une nouvelle Partie est créée à chaque appel, donc chaque clic sur Jouer!
+    // commence une nouvelle partie.
     private Scene creerSceneJeu() {
         Pane root = new Pane();
         Scene scene = new Scene(root, WIDTH, HEIGHT);
@@ -127,21 +145,22 @@ public class MainJavaFx extends Application {
         root.getChildren().add(canvas);
         GraphicsContext context = canvas.getGraphicsContext2D();
 
-
         Partie partie = new Partie();
 
+        // Le timer est appelé à chaque image : il met à jour la partie puis la dessine
         AnimationTimer timer = new AnimationTimer() {
             private long dernierTemps = System.nanoTime();
 
             @Override
             public void handle(long temps) {
+                // Temps écoulé depuis la dernière image, converti de nanosecondes en secondes
                 double deltaTemps = (temps - dernierTemps) * 1e-9;
                 dernierTemps = temps;
 
                 partie.update(deltaTemps);
                 partie.draw(context);
 
-
+                // Quand FIN DE PARTIE a été affiché assez longtemps, retour à l'accueil
                 if (partie.estTerminee()) {
                     stop();
                     afficherAccueil();
@@ -150,6 +169,8 @@ public class MainJavaFx extends Application {
         };
         timer.start();
 
+        // Escape arrête le timer et retourne à l'accueil (sans fermer le programme).
+        // Les autres touches sont enregistrées dans Input.
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ESCAPE) {
                 timer.stop();
