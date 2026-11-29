@@ -31,7 +31,7 @@ public class Hippocampe extends Projectile {
         temps += deltaTemps;
 
         double x = position.getX() + velocite.getX() * deltaTemps;  // avance normalement
-        double y = amplitude * Math.sin(2 * Math.PI * temps / periode) + yInitial;  // formule du PDF
+        double y = amplitude * Math.sin(2 * Math.PI * temps / periode) + yInitial;  // oscille autour de la hauteur de départ
 
         position = new Point2D(x, y);
     }

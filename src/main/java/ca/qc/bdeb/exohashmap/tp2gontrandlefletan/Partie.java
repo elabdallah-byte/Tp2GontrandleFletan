@@ -36,8 +36,6 @@ public class Partie {
         demarrerNiveau(1);
     }
 
-
-
     public void update(double deltaTemps) {
         gererTouches();
 
@@ -53,6 +51,7 @@ public class Partie {
         tempsDepuisTir += deltaTemps;
 
         updateGontrandEtCamera(deltaTemps);
+        gererTir();
         updateBaril(deltaTemps);
         updatePoissons(deltaTemps);
         updateProjectiles(deltaTemps);
@@ -60,6 +59,8 @@ public class Partie {
         verifierFinDeNiveau();
     }
 
+    // Touches de test : P pause, D débogage, F champ électrique,
+    // Q/W/E choix du projectile, R vies, T niveau suivant
     private void gererTouches() {
         if (Input.isKeyJustPressed(KeyCode.P)) {
             pause = !pause;
@@ -91,17 +92,20 @@ public class Partie {
         gontrand.update(deltaTemps);
         gontrand.limiterPosition(camera.getX(), niveau.getLargeur(), MainJavaFx.HEIGHT);
 
+        // La caméra suit Gontrand, puis on le replace par rapport à la nouvelle caméra
         camera.suivre(gontrand.getGauche(), niveau.getLargeur());
-
-
         gontrand.limiterPosition(camera.getX(), niveau.getLargeur(), MainJavaFx.HEIGHT);
+    }
 
+    // Un tir maximum toutes les 0.5 s
+    private void gererTir() {
         if (Input.isKeyPressed(KeyCode.SPACE) && tempsDepuisTir >= DELAI_ENTRE_TIRS) {
             tempsDepuisTir = 0;
             lancerProjectile();
         }
     }
 
+    // Crée le projectile choisi au centre de Gontrand (3 hippocampes, sinon 1 seul)
     private void lancerProjectile() {
         Point2D centre = gontrand.getCentre();
 
@@ -116,6 +120,7 @@ public class Partie {
         }
     }
 
+    // Au contact de Gontrand, le baril s'ouvre et Gontrand change de projectile
     private void updateBaril(double deltaTemps) {
         baril.update(deltaTemps);
 
@@ -125,7 +130,7 @@ public class Partie {
         }
     }
 
-
+    // Nouveau projectile au hasard, différent de l'actuel
     private void changerProjectile() {
         int nouveau = typeProjectile;
         while (nouveau == typeProjectile) {
@@ -134,8 +139,8 @@ public class Partie {
         typeProjectile = nouveau;
     }
 
+    // Les poissons apparaissent juste à droite de l'écran
     private void updatePoissons(double deltaTemps) {
-
         double xApparition = camera.getX() + MainJavaFx.WIDTH;
         generateur.update(deltaTemps, niveau, xApparition, poissons);
 
@@ -150,6 +155,7 @@ public class Partie {
         }
     }
 
+    // Retire les objets inutiles (pour ne pas les garder en mémoire) et gère les vies
     private void verifierCollisions() {
         Collisions.retirerPoissonsTouches(poissons, projectiles);
         Collisions.retirerPoissonsSortis(poissons, camera);
@@ -164,7 +170,7 @@ public class Partie {
         }
     }
 
-
+    // Un projectile qui sort de l'écran est retiré du jeu
     private void retirerProjectilesSortis() {
         for (int i = projectiles.size() - 1; i >= 0; i--) {
             if (!camera.estVisible(projectiles.get(i))) {
@@ -173,12 +179,14 @@ public class Partie {
         }
     }
 
+    // Quand Gontrand touche la droite du niveau, on passe au niveau suivant
     private void verifierFinDeNiveau() {
         if (gontrand.getDroite() >= niveau.getLargeur()) {
             demarrerNiveau(niveau.getNumero() + 1);
         }
     }
 
+    // Recommence un niveau : tout est réinitialisé sauf les vies et le projectile de Gontrand
     private void demarrerNiveau(int numero) {
         niveau = new Niveau(numero);
         decor = new Decor(niveau);
@@ -191,11 +199,10 @@ public class Partie {
         tempsDansNiveau = 0;
     }
 
+    // Vrai quand FIN DE PARTIE a été affiché pendant 3 secondes
     public boolean estTerminee() {
         return partiePerdue && tempsFinPartie >= 3;
     }
-
-
 
     public void draw(GraphicsContext context) {
         decor.draw(context, camera);

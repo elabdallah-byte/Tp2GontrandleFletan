@@ -30,6 +30,14 @@ public class Gontrand extends ObjetDuJeu {
     public void update(double deltaTemps) {
         if (estInvincible()) {
             tempsInvincible += deltaTemps;
+            // Choix de l'image
+            if (estInvincible()) {
+                img = IMG_OUTCH;
+            } else if (velocite.getX() > 0) {
+                img = IMG_AVANT;
+            } else {
+                img = IMG_NORMAL;
+            }
         }
 
         boolean gauche = Input.isKeyPressed(KeyCode.LEFT);
@@ -51,7 +59,7 @@ public class Gontrand extends ObjetDuJeu {
                 corrigerVitesse(vitesseAvant.getY(), velocite.getY(), haut || bas));
     }
 
-
+// Un axe à la fois : touche négative (gauche/haut), touche positive (droite/bas)
     private double calculerAccelerationAxe(boolean negatif, boolean positif, double vitesse) {
         if (negatif && !positif) {
             return -ACCELERATION;
@@ -68,16 +76,15 @@ public class Gontrand extends ObjetDuJeu {
         }
         return 0;
     }
-
+// Si aucune touche n'est appuyée et que la vitesse change de signe, on s'arrête pile à 0
     private double corrigerVitesse(double avant, double apres, boolean toucheAppuyee) {
-
         if (!toucheAppuyee && avant * apres <= 0) {
             return 0;
         }
         return Math.clamp(apres, -VITESSE_MAX, VITESSE_MAX);
     }
 
-
+// Gontrand reste dans le niveau et ne recule pas plus loin que la caméra
     public void limiterPosition(double minX, double maxX, double maxY) {
         double x = Math.clamp(position.getX(), minX, maxX - taille.getX());
         double y = Math.clamp(position.getY(), 0, maxY - taille.getY());
@@ -101,17 +108,10 @@ public class Gontrand extends ObjetDuJeu {
 
     @Override
     public void draw(GraphicsContext context, Camera camera) {
-        if (estInvincible()) {
-
-            int periode = (int) (tempsInvincible / DUREE_CLIGNOTEMENT);
-            if (periode % 2 == 1) {
-                return;
-            }
-            img = IMG_OUTCH;
-        } else if (velocite.getX() > 0) {
-            img = IMG_AVANT;
-        } else {
-            img = IMG_NORMAL;
+        // Quand il est invincible, il clignote : 0.25 s visible, 0.25 s invisible
+        int periode = (int) (tempsInvincible / DUREE_CLIGNOTEMENT);
+        if (estInvincible() && periode % 2 == 1) {
+            return;
         }
         super.draw(context, camera);
     }
