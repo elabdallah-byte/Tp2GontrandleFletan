@@ -19,7 +19,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-
+//Abdallah El Gherbi et Yaacoub
 public class MainJavaFx extends Application {
 
     public static final double WIDTH = 900;

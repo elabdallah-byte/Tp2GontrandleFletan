@@ -4,7 +4,9 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-
+// Le personnage contrôlé par le joueur. Il se déplace avec les flèches du clavier,
+// perd des vies quand il touche un poisson ennemi et clignote pendant 2 secondes
+// (invisible) après chaque collision.
 public class Gontrand extends ObjetDuJeu {
     public static final int VIES_MAX = 4;
 
@@ -28,6 +30,7 @@ public class Gontrand extends ObjetDuJeu {
 
     @Override
     public void update(double deltaTemps) {
+        // Le temp d'invisibilité avance seulement tant qu'il n'est pas terminé
         if (estInvincible()) {
             tempsInvincible += deltaTemps;
             // Choix de l'image
@@ -39,7 +42,7 @@ public class Gontrand extends ObjetDuJeu {
                 img = IMG_NORMAL;
             }
         }
-
+        // Controleurs
         boolean gauche = Input.isKeyPressed(KeyCode.LEFT);
         boolean droite = Input.isKeyPressed(KeyCode.RIGHT);
         boolean haut = Input.isKeyPressed(KeyCode.UP);
@@ -47,11 +50,11 @@ public class Gontrand extends ObjetDuJeu {
 
         Point2D vitesseAvant = velocite;
 
-
+        // Les flèches changent l'accéleration (et non la vitesse)
         acceleration = new Point2D(
                 calculerAccelerationAxe(gauche, droite, vitesseAvant.getX()),
                 calculerAccelerationAxe(haut, bas, vitesseAvant.getY()));
-
+        // Relation vitesse x accéleration
         updatePhysique(deltaTemps);
 
         velocite = new Point2D(
